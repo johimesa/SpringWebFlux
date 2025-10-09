@@ -15,6 +15,11 @@ public class Main {
                 .doOnComplete(() -> log.info("Complete success!"));
 
         // Consumer
-        result.subscribe();
+        result.subscribe(System.out::println);
+
+
+        // Publisher
+        var result1 = TopSelling.getSumAllPrices();
+        result1.subscribe(v -> log.info("Price total: " + v));
     }
 }
