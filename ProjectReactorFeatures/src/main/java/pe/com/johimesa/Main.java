@@ -1,19 +1,20 @@
 package pe.com.johimesa;
 
-import reactor.core.publisher.Mono;
+import lombok.extern.java.Log;
+import reactor.core.publisher.Flux;
 
+@Log
 public class Main {
     public static void main(String[] args) {
 
         // Publisher
-        Mono<String> mono = Mono.just("Hello world")
-                .doOnNext(e -> System.out.println("[onNext] " + e))
-                .doOnSuccess(e -> System.out.println("[onSuccess] " + e))
-                .doOnError(throwable -> System.err.println(throwable));
+        Flux<String> flux = Flux.just("jose", "medina", "sánchez")
+                .doOnNext(value -> log.info("[onNext]: " + value))
+                .doOnComplete(() -> log.info("[onComplete]: Success"));
 
         // Consumer
-        mono.subscribe(System.out::println,
-                throwable -> System.out.println("Error: " + throwable.getMessage()),
-                () -> System.out.println("Complete success!"));
+        flux.subscribe(s -> log.info("Receiving: " + s),
+                throwable -> log.info(throwable.getMessage()),
+                () -> log.info("Complete success!"));
     }
 }
