@@ -1,6 +1,7 @@
 package pe.com.johimesa;
 
 import lombok.extern.java.Log;
+import pe.com.johimesa.pipelines.TopSelling;
 import reactor.core.publisher.Flux;
 
 @Log
@@ -8,13 +9,12 @@ public class Main {
     public static void main(String[] args) {
 
         // Publisher
-        Flux<String> flux = Flux.just("jose", "medina", "sánchez")
-                .doOnNext(value -> log.info("[onNext]: " + value))
-                .doOnComplete(() -> log.info("[onComplete]: Success"));
+        var result = TopSelling.getTopSellingGames()
+                .doOnNext( v -> log.info(v))
+                .doOnError(e -> log.info(e.getMessage()))
+                .doOnComplete(() -> log.info("Complete success!"));
 
         // Consumer
-        flux.subscribe(s -> log.info("Receiving: " + s),
-                throwable -> log.info(throwable.getMessage()),
-                () -> log.info("Complete success!"));
+        result.subscribe();
     }
 }
