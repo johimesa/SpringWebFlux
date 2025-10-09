@@ -1,6 +1,7 @@
 package pe.com.johimesa;
 
 import lombok.extern.java.Log;
+import pe.com.johimesa.pipelines.AllComments;
 import pe.com.johimesa.pipelines.TopSelling;
 import reactor.core.publisher.Flux;
 
@@ -21,5 +22,8 @@ public class Main {
         // Publisher
         var result1 = TopSelling.getSumAllPrices();
         result1.subscribe(v -> log.info("Price total: " + v));
+
+        AllComments.getAllReviewsComments()
+                .subscribe(c -> log.info("Comment: " + c));
     }
 }
